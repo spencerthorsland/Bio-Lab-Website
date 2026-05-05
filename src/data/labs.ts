@@ -37,6 +37,8 @@ export interface Lab {
   photos: ExperimentPhoto[];
 }
 
+const assetPath = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
 export const labs: Lab[] = [
   {
     id: 'fermentation-experiment',
@@ -45,8 +47,8 @@ export const labs: Lab[] = [
     category: 'Metabolism',
     summary: 'A controlled yeast investigation measuring how sugar concentration changes carbon dioxide production during fermentation.',
     date: 'Sept 24, 2025',
-    filePath: '/labs/Bio Lab Paper.pdf',
-    previewImage: '/labs/previews/Bio Lab Paper.pdf.png',
+    filePath: assetPath('labs/Bio Lab Paper.pdf'),
+    previewImage: assetPath('labs/previews/Bio Lab Paper.pdf.png'),
     type: 'pdf',
     accent: 'green',
     stats: [
@@ -82,7 +84,7 @@ export const labs: Lab[] = [
     ],
     photos: [
       {
-        url: '/labs/previews/Bio Lab Paper.pdf.png',
+        url: assetPath('labs/previews/Bio Lab Paper.pdf.png'),
         caption: 'Report cover for the fermentation experiment.',
         type: 'report',
       },
@@ -95,8 +97,8 @@ export const labs: Lab[] = [
     category: 'Cell Biology',
     summary: 'Analysis of onion root tip cells to estimate how much time cells spend in each phase of the cell cycle.',
     date: 'Oct 8, 2025',
-    filePath: '/labs/Bio Lab.pdf',
-    previewImage: '/labs/previews/Bio Lab.pdf.png',
+    filePath: assetPath('labs/Bio Lab.pdf'),
+    previewImage: assetPath('labs/previews/Bio Lab.pdf.png'),
     type: 'pdf',
     accent: 'blue',
     stats: [
@@ -128,12 +130,12 @@ export const labs: Lab[] = [
     ],
     photos: [
       {
-        url: '/labs/previews/Bio Lab.pdf.png',
+        url: assetPath('labs/previews/Bio Lab.pdf.png'),
         caption: 'Cellular inquiry report preview.',
         type: 'report',
       },
       {
-        url: '/labs/Cell cycle.jpg',
+        url: assetPath('labs/Cell cycle.jpg'),
         caption: 'Cell cycle visual reference used in the archive.',
         type: 'diagram',
       },
@@ -146,8 +148,8 @@ export const labs: Lab[] = [
     category: 'Microscopy',
     summary: 'Microscopic comparison of epithelial and muscle tissues with attention to structure, location, and function.',
     date: 'Fall 2025',
-    filePath: '/labs/Cell Microscope Lab.pdf',
-    previewImage: '/labs/previews/Cell Microscope Lab.pdf.png',
+    filePath: assetPath('labs/Cell Microscope Lab.pdf'),
+    previewImage: assetPath('labs/previews/Cell Microscope Lab.pdf.png'),
     type: 'pdf',
     accent: 'teal',
     stats: [
@@ -186,7 +188,7 @@ export const labs: Lab[] = [
     ],
     photos: [
       {
-        url: '/labs/previews/Cell Microscope Lab.pdf.png',
+        url: assetPath('labs/previews/Cell Microscope Lab.pdf.png'),
         caption: 'Microscopy lab report preview.',
         type: 'report',
       },
@@ -199,8 +201,8 @@ export const labs: Lab[] = [
     category: 'Anatomy',
     summary: 'A visual model comparing quadruped and biped limb placement, joints, and stability using a hands-on classroom build.',
     date: 'Fall 2025',
-    filePath: '/labs/BIO LAB 67.pdf',
-    previewImage: '/labs/previews/BIO LAB 67.pdf.png',
+    filePath: assetPath('labs/BIO LAB 67.pdf'),
+    previewImage: assetPath('labs/previews/BIO LAB 67.pdf.png'),
     type: 'pdf',
     accent: 'coral',
     stats: [
@@ -226,7 +228,7 @@ export const labs: Lab[] = [
     ],
     photos: [
       {
-        url: '/labs/previews/BIO LAB 67.pdf.png',
+        url: assetPath('labs/previews/BIO LAB 67.pdf.png'),
         caption: 'Photo collage and model notes from the biomechanics build.',
         type: 'photo',
       },
@@ -239,8 +241,8 @@ export const labs: Lab[] = [
     category: 'Ecology',
     summary: 'A field archive documenting ecosystem examples such as abiotic factors, autotrophs, symbiosis, fungi, insects, and human disturbance.',
     date: 'Fall 2025',
-    filePath: '/labs/Bio Lab-2.pdf',
-    previewImage: '/labs/previews/Bio Lab-2.pdf.png',
+    filePath: assetPath('labs/Bio Lab-2.pdf'),
+    previewImage: assetPath('labs/previews/Bio Lab-2.pdf.png'),
     type: 'pdf',
     accent: 'amber',
     stats: [
@@ -266,7 +268,7 @@ export const labs: Lab[] = [
     ],
     photos: [
       {
-        url: '/labs/previews/Bio Lab-2.pdf.png',
+        url: assetPath('labs/previews/Bio Lab-2.pdf.png'),
         caption: 'Scavenger hunt script and field observation list.',
         type: 'report',
       },
@@ -279,8 +281,8 @@ export const labs: Lab[] = [
     category: 'Biology Visual',
     summary: 'A standalone visual asset for reviewing the major stages of the cell cycle and connecting them back to the cell inquiry project.',
     date: 'Fall 2025',
-    filePath: '/labs/Cell cycle.jpg',
-    previewImage: '/labs/previews/Cell cycle.jpg.png',
+    filePath: assetPath('labs/Cell cycle.jpg'),
+    previewImage: assetPath('labs/previews/Cell cycle.jpg.png'),
     type: 'image',
     accent: 'blue',
     stats: [
@@ -302,7 +304,7 @@ export const labs: Lab[] = [
     ],
     photos: [
       {
-        url: '/labs/Cell cycle.jpg',
+        url: assetPath('labs/Cell cycle.jpg'),
         caption: 'Cell cycle image asset.',
         type: 'diagram',
       },
