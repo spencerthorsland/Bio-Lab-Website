@@ -128,10 +128,10 @@ const ContentSection = ({ section }: { section: LabSection }) => (
             </tr>
           </thead>
           <tbody>
-            {section.data.rows.map((row) => (
-              <tr key={row.join('-')} className="border-t border-slate-900/10 dark:border-white/10">
-                {row.map((cell) => (
-                  <td key={cell} className="px-4 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200">
+            {section.data.rows.map((row, rowIndex) => (
+              <tr key={`${section.title}-${rowIndex}`} className="border-t border-slate-900/10 dark:border-white/10">
+                {row.map((cell, cellIndex) => (
+                  <td key={`${section.title}-${rowIndex}-${cellIndex}`} className="px-4 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200">
                     {cell}
                   </td>
                 ))}
