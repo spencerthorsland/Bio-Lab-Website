@@ -1,101 +1,160 @@
+export interface TableData {
+  headers: string[];
+  rows: string[][];
+}
+
 export interface LabSection {
   title: string;
   content: string | string[];
-  type: 'text' | 'list' | 'table' | 'data-viz';
-  data?: any;
+  type: 'text' | 'list' | 'table';
+  data?: TableData;
 }
 
 export interface ExperimentPhoto {
   url: string;
   caption: string;
+  type: 'report' | 'photo' | 'diagram';
+}
+
+export interface LabStat {
+  label: string;
+  value: string;
 }
 
 export interface Lab {
   id: string;
   title: string;
+  shortTitle: string;
   category: string;
   summary: string;
   date: string;
   filePath: string;
+  previewImage: string;
   type: 'pdf' | 'image';
-  nativeContent?: LabSection[];
-  photos?: ExperimentPhoto[];
+  accent: 'green' | 'blue' | 'coral' | 'amber' | 'teal';
+  stats: LabStat[];
+  nativeContent: LabSection[];
+  photos: ExperimentPhoto[];
 }
 
 export const labs: Lab[] = [
   {
-    id: 'fermentation-detailed',
+    id: 'fermentation-experiment',
     title: 'Lab 5: Fermentation Experiment',
-    category: 'Biotechnology',
-    summary: 'A detailed investigation into how sugar concentrations affect CO2 production in yeast fermentation.',
+    shortTitle: 'Fermentation',
+    category: 'Metabolism',
+    summary: 'A controlled yeast investigation measuring how sugar concentration changes carbon dioxide production during fermentation.',
     date: 'Sept 24, 2025',
-    filePath: '/labs/Bio Lab Paper-2.pdf',
+    filePath: '/labs/Bio Lab Paper.pdf',
+    previewImage: '/labs/previews/Bio Lab Paper.pdf.png',
     type: 'pdf',
+    accent: 'green',
+    stats: [
+      { label: 'Treatments', value: '4' },
+      { label: 'Measured', value: 'CO2' },
+      { label: 'Pages', value: '9' },
+    ],
     nativeContent: [
       {
-        title: 'Hypothesis',
+        title: 'Question',
         type: 'text',
-        content: 'Increasing the amount of sugar provided to the yeast would increase the rate of fermentation, thereby producing more CO2. This is measured by the circumference of a balloon attached to the test tubes.'
+        content: 'How does changing the amount of sugar available to yeast affect the amount of carbon dioxide produced during fermentation?',
       },
       {
         title: 'Experimental Data',
         type: 'table',
         data: {
-          headers: ['Tube Name', 'Sugar (mL)', 'Water (mL)', 'CO2 (cm)'],
+          headers: ['Tube', 'Sugar', 'Water', 'CO2 Output'],
           rows: [
-            ['Control', '0', '40', '0'],
-            ['Treatment 1', '10', '30', '15.5'],
-            ['Treatment 2', '15', '25', '16'],
-            ['Treatment 3', '20', '20', '16.5']
-          ]
+            ['Control', '0 mL', '40 mL', '0 cm'],
+            ['Treatment 1', '10 mL', '30 mL', '15.5 cm'],
+            ['Treatment 2', '15 mL', '25 mL', '16 cm'],
+            ['Treatment 3', '20 mL', '20 mL', '16.5 cm'],
+          ],
         },
-        content: 'The data shows a clear positive correlation between sugar concentration and metabolic output.'
+        content: 'Higher sugar availability increased carbon dioxide output across the treatment tubes.',
       },
       {
-        title: 'Conclusion',
+        title: 'Takeaway',
         type: 'text',
-        content: 'The results supported the hypothesis. Yeast cells efficiently break down glucose through glycolysis and fermentation, producing ethanol and carbon dioxide as the primary byproducts.'
-      }
+        content: 'The results support the idea that yeast cells use available sugar as a substrate for fermentation, releasing carbon dioxide as a visible product.',
+      },
     ],
     photos: [
-      { url: '/labs/fermentation_setup.jpg', caption: 'Initial setup with test tubes and yeast.' },
-      { url: '/labs/fermentation_results.jpg', caption: 'Final CO2 output visualized via balloons.' }
-    ]
+      {
+        url: '/labs/previews/Bio Lab Paper.pdf.png',
+        caption: 'Report cover for the fermentation experiment.',
+        type: 'report',
+      },
+    ],
   },
   {
-    id: 'cell-inquiry',
+    id: 'cellular-inquiry',
     title: 'Cellular Inquiry Lab',
+    shortTitle: 'Cell Cycle',
     category: 'Cell Biology',
-    summary: 'Analysis of onion root tip cells to estimate the relative time spent in each phase of the cell cycle.',
+    summary: 'Analysis of onion root tip cells to estimate how much time cells spend in each phase of the cell cycle.',
     date: 'Oct 8, 2025',
     filePath: '/labs/Bio Lab.pdf',
+    previewImage: '/labs/previews/Bio Lab.pdf.png',
     type: 'pdf',
+    accent: 'blue',
+    stats: [
+      { label: 'Cells Counted', value: '288' },
+      { label: 'Top Phase', value: 'Interphase' },
+      { label: 'Pages', value: '12' },
+    ],
     nativeContent: [
       {
         title: 'Cell Cycle Distribution',
         type: 'table',
         data: {
-          headers: ['Phase', 'Class Totals', 'Percentage', 'Time (min)'],
+          headers: ['Phase', 'Class Totals', 'Percentage', 'Time'],
           rows: [
-            ['Interphase', '190', '66%', '950.4'],
-            ['Prophase', '32', '11%', '158.4'],
-            ['Metaphase', '29', '10%', '144'],
-            ['Anaphase', '20', '7%', '100.8'],
-            ['Telophase', '17', '6%', '86.4']
-          ]
+            ['Interphase', '190', '66%', '950.4 min'],
+            ['Prophase', '32', '11%', '158.4 min'],
+            ['Metaphase', '29', '10%', '144 min'],
+            ['Anaphase', '20', '7%', '100.8 min'],
+            ['Telophase', '17', '6%', '86.4 min'],
+          ],
         },
-        content: 'Interphase is the longest phase, reflecting that a majority of the cell cycle is spent in growth and DNA replication.'
-      }
-    ]
+        content: 'Most observed cells were in interphase, matching the expectation that cells spend most of the cycle growing and replicating DNA.',
+      },
+      {
+        title: 'Interpretation',
+        type: 'text',
+        content: 'The class data shows mitosis as a smaller but highly visible part of the cell cycle, with interphase dominating the timeline.',
+      },
+    ],
+    photos: [
+      {
+        url: '/labs/previews/Bio Lab.pdf.png',
+        caption: 'Cellular inquiry report preview.',
+        type: 'report',
+      },
+      {
+        url: '/labs/Cell cycle.jpg',
+        caption: 'Cell cycle visual reference used in the archive.',
+        type: 'diagram',
+      },
+    ],
   },
   {
-    id: 'microscope-lab',
-    title: 'Cell Microscope Lab',
+    id: 'microscope-tissues',
+    title: 'Lab 8: Microscopes and Tissues',
+    shortTitle: 'Microscopy',
     category: 'Microscopy',
-    summary: 'Microscopic examination of various cell types and structures using advanced imaging techniques.',
+    summary: 'Microscopic comparison of epithelial and muscle tissues with attention to structure, location, and function.',
     date: 'Fall 2025',
     filePath: '/labs/Cell Microscope Lab.pdf',
+    previewImage: '/labs/previews/Cell Microscope Lab.pdf.png',
     type: 'pdf',
+    accent: 'teal',
+    stats: [
+      { label: 'Tissue Sets', value: '2' },
+      { label: 'Focus', value: 'Structure' },
+      { label: 'Pages', value: '8' },
+    ],
     nativeContent: [
       {
         title: 'Epithelial Tissue Analysis',
@@ -103,13 +162,13 @@ export const labs: Lab[] = [
         data: {
           headers: ['Tissue Type', 'Layers', 'Shape', 'Location'],
           rows: [
-            ['Simple Squamous', '1', 'Flat', 'Lungs/Blood Vessels'],
-            ['Simple Columnar', '1', 'Tall/Rect', 'Stomach/Intestine'],
-            ['Stratified Squamous', 'Multiple', 'Flat', 'Skin/Mouth'],
-            ['Pseudostratified', '1', 'Tall/Irreg', 'Trachea/Lungs']
-          ]
+            ['Simple squamous', '1', 'Flat', 'Lungs and blood vessels'],
+            ['Simple columnar', '1', 'Tall', 'Stomach and intestine'],
+            ['Stratified squamous', 'Multiple', 'Flat', 'Skin and mouth'],
+            ['Pseudostratified', '1', 'Irregular', 'Trachea and lungs'],
+          ],
         },
-        content: 'Comparative study of epithelial structures and their physiological roles.'
+        content: 'The tissue comparisons connect cell arrangement to the role each tissue performs in the body.',
       },
       {
         title: 'Muscle Tissue Comparison',
@@ -119,11 +178,140 @@ export const labs: Lab[] = [
           rows: [
             ['Skeletal', 'Yes', 'No', 'Voluntary'],
             ['Cardiac', 'Yes', 'Yes', 'Involuntary'],
-            ['Smooth', 'No', 'No', 'Involuntary']
-          ]
+            ['Smooth', 'No', 'No', 'Involuntary'],
+          ],
         },
-        content: 'Analysis of striation patterns and intercalated discs across muscle types.'
-      }
-    ]
-  }
+        content: 'Visible structure helps separate skeletal, cardiac, and smooth muscle tissue.',
+      },
+    ],
+    photos: [
+      {
+        url: '/labs/previews/Cell Microscope Lab.pdf.png',
+        caption: 'Microscopy lab report preview.',
+        type: 'report',
+      },
+    ],
+  },
+  {
+    id: 'biomechanics-model',
+    title: 'Biomechanics Model Lab',
+    shortTitle: 'Biomechanics',
+    category: 'Anatomy',
+    summary: 'A visual model comparing quadruped and biped limb placement, joints, and stability using a hands-on classroom build.',
+    date: 'Fall 2025',
+    filePath: '/labs/BIO LAB 67.pdf',
+    previewImage: '/labs/previews/BIO LAB 67.pdf.png',
+    type: 'pdf',
+    accent: 'coral',
+    stats: [
+      { label: 'Models', value: '2' },
+      { label: 'Format', value: 'Photo Lab' },
+      { label: 'Pages', value: '1' },
+    ],
+    nativeContent: [
+      {
+        title: 'Model Focus',
+        type: 'list',
+        content: [
+          'Quadruped structure with front and back leg attachment points.',
+          'Biped structure showing how weight shifts when fewer limbs support the model.',
+          'Joint labels for pelvis, femur, knee, tibia, fibula, ankle, and foot analogs.',
+        ],
+      },
+      {
+        title: 'Takeaway',
+        type: 'text',
+        content: 'The model makes the tradeoff between stability and limb specialization visible by turning body plan differences into a physical build.',
+      },
+    ],
+    photos: [
+      {
+        url: '/labs/previews/BIO LAB 67.pdf.png',
+        caption: 'Photo collage and model notes from the biomechanics build.',
+        type: 'photo',
+      },
+    ],
+  },
+  {
+    id: 'bio-scavenger-hunt',
+    title: 'Bio Scavenger Hunt',
+    shortTitle: 'Field Hunt',
+    category: 'Ecology',
+    summary: 'A field archive documenting ecosystem examples such as abiotic factors, autotrophs, symbiosis, fungi, insects, and human disturbance.',
+    date: 'Fall 2025',
+    filePath: '/labs/Bio Lab-2.pdf',
+    previewImage: '/labs/previews/Bio Lab-2.pdf.png',
+    type: 'pdf',
+    accent: 'amber',
+    stats: [
+      { label: 'Finds', value: '26' },
+      { label: 'Setting', value: 'Field' },
+      { label: 'Pages', value: '4' },
+    ],
+    nativeContent: [
+      {
+        title: 'Archive Targets',
+        type: 'list',
+        content: [
+          'Abiotic factor, autotroph, conifer, fruit, aquatic organism, and heterotroph.',
+          'Symbiosis examples, camouflage, decomposing matter, and fungi.',
+          'Human disturbance and species comparisons in the local environment.',
+        ],
+      },
+      {
+        title: 'Field Angle',
+        type: 'text',
+        content: 'The scavenger hunt turns ecology vocabulary into observable evidence by matching course terms to real organisms and environmental features.',
+      },
+    ],
+    photos: [
+      {
+        url: '/labs/previews/Bio Lab-2.pdf.png',
+        caption: 'Scavenger hunt script and field observation list.',
+        type: 'report',
+      },
+    ],
+  },
+  {
+    id: 'cell-cycle-visual',
+    title: 'Cell Cycle Visual',
+    shortTitle: 'Cycle Visual',
+    category: 'Biology Visual',
+    summary: 'A standalone visual asset for reviewing the major stages of the cell cycle and connecting them back to the cell inquiry project.',
+    date: 'Fall 2025',
+    filePath: '/labs/Cell cycle.jpg',
+    previewImage: '/labs/previews/Cell cycle.jpg.png',
+    type: 'image',
+    accent: 'blue',
+    stats: [
+      { label: 'Media', value: 'Image' },
+      { label: 'Topic', value: 'Mitosis' },
+      { label: 'Linked Lab', value: 'Cell' },
+    ],
+    nativeContent: [
+      {
+        title: 'Included Stages',
+        type: 'list',
+        content: ['Interphase', 'Prophase', 'Metaphase', 'Anaphase', 'Telophase', 'Cytokinesis'],
+      },
+      {
+        title: 'Use in the Archive',
+        type: 'text',
+        content: 'This visual supports the cellular inquiry lab by keeping the cell-cycle sequence easy to reference while reading the full report.',
+      },
+    ],
+    photos: [
+      {
+        url: '/labs/Cell cycle.jpg',
+        caption: 'Cell cycle image asset.',
+        type: 'diagram',
+      },
+    ],
+  },
 ];
+
+export const labStats = {
+  projects: labs.length,
+  reports: labs.filter((lab) => lab.type === 'pdf').length,
+  visuals: labs.reduce((count, lab) => count + lab.photos.length, 0),
+};

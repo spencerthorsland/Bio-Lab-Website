@@ -1,36 +1,73 @@
-import React from 'react';
-import { Beaker, Microscope, TreePine, Dna } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { Activity, Beaker, Dna, Images, Moon, Sun, TerminalSquare } from 'lucide-react';
 
-const GlassHeader: React.FC = () => {
+interface GlassHeaderProps {
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
+  onNavigate: (sectionId: string) => void;
+  onOpenConsole: () => void;
+}
+
+const GlassHeader = ({ theme, onToggleTheme, onNavigate, onOpenConsole }: GlassHeaderProps) => {
   return (
-    <header className="fixed top-6 left-1/2 z-50 w-[90%] max-w-4xl -translate-x-1/2">
-      <nav className="flex items-center justify-between rounded-full border border-white/20 bg-white/40 px-8 py-4 backdrop-blur-xl shadow-lg">
-        <div className="flex items-center gap-2">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-bio-green/20 text-bio-green">
-            <Dna size={24} />
-          </div>
-          <span className="font-mono text-lg font-bold tracking-tighter text-bio-dark">THORSLAND.BIO[2030]</span>
-        </div>
-        
-        <div className="hidden items-center gap-6 md:flex">
-          <NavLink icon={<Beaker size={18} />} label="Labs" />
-          <NavLink icon={<Microscope size={18} />} label="Visuals" />
-          <NavLink icon={<TreePine size={18} />} label="Field" />
+    <header className="fixed left-1/2 top-4 z-50 w-[94%] max-w-6xl -translate-x-1/2">
+      <nav className="flex items-center justify-between gap-3 border border-white/70 bg-white/85 px-4 py-3 shadow-lg shadow-slate-900/5 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/85 dark:shadow-black/20">
+        <button
+          onClick={() => onNavigate('top')}
+          className="flex min-w-0 items-center gap-2 text-left"
+          aria-label="Go to top"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-bio-ink text-white dark:bg-white dark:text-bio-ink">
+            <Dna size={22} />
+          </span>
+          <span className="hidden min-w-0 sm:block">
+            <span className="block truncate font-mono text-sm font-black tracking-tight text-bio-ink dark:text-white">
+              THORSLAND.BIO
+            </span>
+            <span className="block text-[10px] uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
+              Biology Archive
+            </span>
+          </span>
+        </button>
+
+        <div className="hidden items-center gap-1 md:flex">
+          <NavButton icon={<Beaker size={16} />} label="Projects" onClick={() => onNavigate('projects')} />
+          <NavButton icon={<Images size={16} />} label="Gallery" onClick={() => onNavigate('gallery')} />
+          <NavButton icon={<Activity size={16} />} label="Dashboard" onClick={() => onNavigate('dashboard')} />
         </div>
 
-        <button className="rounded-full bg-bio-dark px-5 py-2 text-sm font-medium text-white transition-all hover:bg-bio-green hover:shadow-lg active:scale-95">
-          Terminal
-        </button>
+        <div className="flex items-center gap-2">
+          <IconButton label="Open lab console" onClick={onOpenConsole}>
+            <TerminalSquare size={18} />
+          </IconButton>
+          <IconButton label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} onClick={onToggleTheme}>
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </IconButton>
+        </div>
       </nav>
     </header>
   );
 };
 
-const NavLink = ({ icon, label }: { icon: React.ReactNode; label: string }) => (
-  <a href="#" className="flex items-center gap-2 text-sm font-medium text-bio-dark/70 transition-colors hover:text-bio-green">
+const NavButton = ({ icon, label, onClick }: { icon: ReactNode; label: string; onClick: () => void }) => (
+  <button
+    onClick={onClick}
+    className="flex items-center gap-2 px-3 py-2 text-sm font-semibold text-slate-600 transition-colors hover:text-bio-blue dark:text-slate-300 dark:hover:text-white"
+  >
     {icon}
     <span>{label}</span>
-  </a>
+  </button>
+);
+
+const IconButton = ({ children, label, onClick }: { children: ReactNode; label: string; onClick: () => void }) => (
+  <button
+    onClick={onClick}
+    className="flex h-10 w-10 items-center justify-center border border-slate-900/10 bg-white text-slate-700 transition-colors hover:border-bio-blue hover:text-bio-blue dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white"
+    aria-label={label}
+    title={label}
+  >
+    {children}
+  </button>
 );
 
 export default GlassHeader;

@@ -1,4 +1,3 @@
-import React from 'react';
 import { labs, type Lab } from '../data/labs';
 import LabCard from './LabCard';
 
@@ -6,23 +5,23 @@ interface BentoGridProps {
   onSelectLab: (lab: Lab) => void;
 }
 
-const BentoGrid: React.FC<BentoGridProps> = ({ onSelectLab }) => {
+const BentoGrid = ({ onSelectLab }: BentoGridProps) => {
   return (
-    <section className="mx-auto w-[90%] max-w-7xl pb-32">
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <section id="projects" className="mx-auto w-[92%] max-w-7xl scroll-mt-28 pb-24">
+      <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.24em] text-bio-blue">Project Index</p>
+          <h2 className="mt-2 text-3xl font-black text-bio-ink dark:text-white md:text-4xl">All six biology projects</h2>
+        </div>
+        <p className="max-w-xl text-sm leading-6 text-slate-600 dark:text-slate-300">
+          Click any project to open its full report or image without leaving this site.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
         {labs.map((lab, index) => (
           <LabCard key={lab.id} lab={lab} index={index} onClick={() => onSelectLab(lab)} />
         ))}
-        
-        {/* Futuristic Data Placeholder */}
-        <div className="hidden flex-col items-center justify-center rounded-2xl border border-dashed border-bio-dark/10 bg-white/10 p-8 backdrop-blur-sm lg:flex">
-          <div className="mb-4 h-12 w-12 rounded-full bg-bio-mint flex items-center justify-center">
-             <div className="h-4 w-4 bg-bio-green rounded-full animate-pulse" />
-          </div>
-          <p className="text-center font-mono text-[10px] uppercase tracking-widest text-bio-dark/30">
-            Awaiting_Next_Sequence
-          </p>
-        </div>
       </div>
     </section>
   );

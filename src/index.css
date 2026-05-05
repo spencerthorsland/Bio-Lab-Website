@@ -6,6 +6,7 @@
   font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
 }
 
 body {
@@ -13,8 +14,8 @@ body {
   display: flex;
   min-width: 320px;
   min-height: 100vh;
-  background-color: #f8fafc;
-  color: #2d3748;
+  background: #f7faf8;
+  color: #111827;
 }
 
 #root {
@@ -24,5 +25,20 @@ body {
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #5e8cff;
+    outline-offset: 3px;
   }
 }

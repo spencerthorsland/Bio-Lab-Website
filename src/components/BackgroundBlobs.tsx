@@ -1,11 +1,8 @@
-import React from 'react';
-
-const BackgroundBlobs: React.FC = () => {
+const BackgroundBlobs = () => {
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden bg-bio-mint/30">
-      <div className="absolute top-[-10%] left-[-10%] h-[50%] w-[50%] animate-pulse rounded-full bg-bio-teal/20 blur-[120px]" />
-      <div className="absolute bottom-[-10%] right-[-10%] h-[60%] w-[60%] animate-pulse rounded-full bg-bio-green/20 blur-[150px] delay-700" />
-      <div className="absolute top-[20%] right-[10%] h-[30%] w-[30%] animate-pulse rounded-full bg-blue-200/20 blur-[100px] delay-1000" />
+    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(94,140,255,0.12),transparent_32%),linear-gradient(180deg,rgba(129,199,132,0.12),transparent_42%),linear-gradient(0deg,rgba(17,24,39,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(17,24,39,0.04)_1px,transparent_1px)] bg-[size:100%_100%,100%_100%,44px_44px,44px_44px] dark:bg-[linear-gradient(135deg,rgba(94,140,255,0.18),transparent_32%),linear-gradient(180deg,rgba(129,199,132,0.12),transparent_42%),linear-gradient(0deg,rgba(255,255,255,0.055)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.055)_1px,transparent_1px)]" />
+      <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-white/80 to-transparent dark:from-slate-950/80" />
     </div>
   );
 };
